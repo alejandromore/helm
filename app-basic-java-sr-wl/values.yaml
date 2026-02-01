@@ -23,6 +23,7 @@ service:
   targetPort: 8081    # Puerto interno del contenedor
 
 elb:
+  id: "dcd6707e-a43d-4be8-95a2-590b3694f274"
   type: performance
   bandwidth: 5
   eipType: "5_bgp"

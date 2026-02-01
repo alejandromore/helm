@@ -1,0 +1,17 @@
+controller:
+  service:
+    type: LoadBalancer
+    annotations:
+      kubernetes.io/elb.class: union
+      kubernetes.io/elb.id: dcd6707e-a43d-4be8-95a2-590b3694f274
+
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+  admissionWebhooks:
+    enabled: false
