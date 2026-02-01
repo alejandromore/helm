@@ -1,0 +1,37 @@
+replicaCount: 2
+
+image:
+  registry: swr.la-south-2.myhuaweicloud.com
+  namespace: cce-basic-app
+  repository: app-basic-java
+  tag: "2.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: default-secret
+
+app:
+  name: wl-java-app
+  version: v1
+  containerPort: 8081  # Puerto interno del contenedor
+  healthPath: /app-java/healthCheck
+
+service:
+  name: sr-java-app
+  type: LoadBalancer
+  port: 80            # Puerto externo del ELB (acceso público)
+  targetPort: 8081    # Puerto interno del contenedor
+
+elb:
+  type: performance
+  bandwidth: 5
+  eipType: "5_bgp"
+  bandwidthShareType: "PER"
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "512Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
